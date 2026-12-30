@@ -1,0 +1,157 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Precap · L’atelier des arbres</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#152f43;font:14px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1390px;margin:auto;padding:18px}header,.row,nav,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:16px}h1,h2,p{margin:0}h1{font-size:clamp(20px,3vw,28px);letter-spacing:-.7px}h2{font-size:17px;margin-bottom:8px}small,.muted{color:#51677a}small{font-size:12px}.brand{letter-spacing:2px;color:#007569;font-size:11px;font-weight:800}button,select{font:inherit;border:1px solid #cddbe0;border-radius:9px;color:inherit;background:white;padding:8px 11px;cursor:pointer;max-width:100%}button:hover,tr:hover{background:#e8f5f3}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e49332}button.on,.primary{background:#12354c;color:white;border-color:#12354c}nav{gap:5px}nav button{flex:1;white-space:nowrap;font-weight:600;font-size:13px}nav button.on{background:#08796f;border-color:#08796f}.tools{margin:12px 0}.tools input{flex:1;min-width:85px;accent-color:#08796f}.grid{display:grid;grid-template-columns:minmax(290px, .87fr) minmax(0,1.55fr);gap:12px}.card{background:white;border:1px solid #dfe7ea;border-radius:16px;padding:17px;min-width:0}.math{margin:12px 0;background:#eff7f6;border-left:3px solid #008579;padding:12px;border-radius:4px 10px 10px 4px;overflow-wrap:anywhere}.math b{font-size:18px;display:block;color:#07695e;margin:4px 0}.kpis{display:grid;grid-template-columns:repeat(4,1fr);margin:12px 0;background:#12354c;color:white;padding:14px;border-radius:13px;gap:12px}.kpis span{font-size:12px;color:#c7dee5;display:block}.kpis strong{font-size:clamp(16px,2.1vw,22px)}.scroll{overflow:auto;max-height:300px}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}td,th{padding:7px;text-align:right;border-bottom:1px solid #e5ecee}th{position:sticky;top:0;background:#f3f7f8;color:#51677a}td:first-child,th:first-child{text-align:left}tr.group{background:#e6f5f1}tr.sel{background:#ffe5bd;color:#653506}td button{padding:2px 6px;font-size:13px}tbody tr{cursor:pointer}details{margin-top:12px}summary{cursor:pointer;color:#006e65;font-weight:600}p+p,details p,.gap{margin-top:9px}.plot{overflow:auto;margin:8px 0;max-height:470px}.tree{position:relative;margin:auto}.node{position:absolute;transform:translate(-50%,-50%);padding:5px 3px;width:106px;line-height:1.35;font-size:13px;box-shadow:0 2px 5px #16334809}.node.path{background:#d9f4ed;border-color:#108479}.node.focus{background:#12354c;color:white;border-color:#12354c;box-shadow:0 0 0 4px #f4ba63}.node.focus small{color:white}.node small{display:block}.link{stroke:#c8d6dd;stroke-width:1.5;fill:none}.hot{stroke:#008175;stroke-width:3}.tree svg{position:absolute;left:0;top:0}.chart{width:100%;display:block;cursor:crosshair}.legend{display:flex;gap:14px;flex-wrap:wrap;color:#466073;font-size:12px}.legend i{display:inline-block;width:12px;height:4px;vertical-align:middle;margin-right:4px}.bars{display:flex;align-items:center;gap:10px;margin:9px 0}.bars span{min-width:78px}.bar{height:13px;background:#0b8478;border-radius:3px;transform-origin:left;animation:grow .48s ease both}.chips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.chips button{font-size:12px;padding:5px 8px}.pill{font-size:12px;color:#086c60;background:#e6f5f1;padding:4px 8px;border-radius:5px}.line{animation:stroke .65s ease-out both;stroke-dasharray:1;stroke-dashoffset:1}@keyframes stroke{to{stroke-dashoffset:0}}@keyframes grow{from{transform:scaleX(0)}}.flow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:15px 0}.flow div{flex:1;padding:10px;background:#e7f5f1;border-radius:9px;min-width:100px;animation:enter .35s both}.flow b{display:block;font-size:17px}@keyframes enter{from{transform:translateY(7px);opacity:0}}footer{margin-top:12px;color:#496374;font-size:12px}label{display:flex;align-items:center;gap:6px;flex-wrap:wrap}button:disabled{opacity:.5;cursor:default}
+@media(max-width:850px){.grid{grid-template-columns:1fr}main{padding:10px}.kpis{grid-template-columns:1fr 1fr}.card{padding:12px}.scroll{max-height:222px}.tools{gap:6px}.tools input{flex-basis:40%}nav button{flex:1 1 29%;padding:8px 3px;font-size:12px}.tools button{padding:8px}.plot{max-height:390px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.line{stroke-dashoffset:0}.ball{display:none}}
+@media(min-width:710px) and (max-width:850px){.grid{grid-template-columns:290px minmax(0,1fr)}.kpis{grid-template-columns:repeat(4,1fr)}}
+.math{animation:enter .35s ease both}.math:nth-of-type(3){animation-delay:.15s}
+.tokens{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}.tokens button{animation:enter .3s ease both;font-size:12px;padding:4px;background:#d8f3eb}.tokens .neg{background:#ffe5cf}.tokens button:hover{border-color:#12354c}
+</style>
+<main>
+<header><div><div class="brand">PRECAP　 /　 ATELIER XGBOOST</div><h1>Du CA quotidien à la prévision</h1></div><label>Expérience <select id="model"></select></label></header>
+<nav id="chapters"></nav>
+<div class="tools"><button id="prev" aria-label="Étape précédente">‹</button><button class="primary" id="play">▶ Visite guidée</button><button id="next" aria-label="Étape suivante">›</button><select id="speed" aria-label="Vitesse"><option value="6000">× 1</option><option value="3000">× 2</option><option value="12000">× 0,5</option></select><label>Arbre <b id="num"></b></label><input id="range" type="range" min="1" value="1" aria-label="Arbre"><button id="run">▶ Arbres</button></div>
+<div class="kpis" id="summary"></div>
+<div class="grid"><section class="card" id="left"></section><section class="card" id="right"></section></div>
+<footer>Commerce fictif · juin et juillet 2026 · 28 jours d’apprentissage, puis 7 jours de test · XGBoost 3.4.1 · objectif quadratique · graine 42. Arrondi à l’affichage. Les essais ne modifient aucun dossier.</footer>
+</main>
+<script>
+const D=/*PAYLOAD*/;
+const $=id=>document.getElementById(id),keys=Object.keys(D.models),F=['Température','Événement','Week-end'],short=['Temp.','Évén.','W.-E.'],A=D.x.map((_,i)=>i),train=A.slice(0,28),test=A.slice(28),sum=a=>a.reduce((x,y)=>x+y,0),mean=a=>sum(a)/a.length,base=Math.fround(mean(D.y.slice(0,28))),fmt=(v,d=2)=>v.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d}),eur=v=>fmt(v)+' €',signed=v=>(v>0?'+':'')+eur(v),val=(i,f)=>f===0?D.x[i][0]+' °C':D.x[i][f]?'Oui':'Non',day=i=>['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'][i%7]+' '+D.dates[i];
+const params=[
+['n_estimators','Nombre d’arbres','Chaque arbre ajoute une correction. Observe à quel moment l’erreur de test cesse de diminuer.','Le nombre fixe le budget de corrections. Un pas plus petit exige souvent davantage d’arbres.'],
+['max_depth','Profondeur maximale','Compte les tests entre la racine et une feuille.','Avec une profondeur d, un arbre binaire a au plus 2ᵈ feuilles. Les autres contraintes peuvent en laisser beaucoup moins.'],
+['learning_rate','Pas de correction','Compare le déplacement produit par le premier arbre.','La correction vaut η × w. Un pas plus grand modifie aussi les résidus que verra l’arbre suivant.'],
+['subsample','Lignes par arbre','Regarde l’effectif à la racine de plusieurs arbres.','Chaque ligne a une probabilité de sélection. Le nombre retenu varie. Le modèle expose les effectifs, pas les identifiants tirés.'],
+['colsample_bytree','Variables par arbre','Compare les variables qui apparaissent dans les tests.','Une fraction des colonnes est proposée à chaque arbre. Les variables utilisées ne révèlent pas toute la liste proposée.'],
+['min_child_weight','Poids minimal','Compare les effectifs des feuilles et la profondeur atteinte.','Chaque enfant doit avoir une somme de hessiennes suffisante. Ici h = 1 par ligne, donc ce seuil correspond à un nombre de jours.'],
+['reg_lambda','Régularisation L2','Compare la taille des corrections dans les petites feuilles.','Le dénominateur H + λ augmente. La correction se rapproche de zéro et les gains changent aussi.']];
+let step=3;let chapter=0,k=0,i=33,focus=0,timer=null,mode='',model,tree,path,history,ref,trial=-1,detail=false;
+function route(t,r){let a=[0],n=t[0];while(n.length>2){let j=D.x[r][n[1]]<n[2]?n[3]:n[4];a.push(j);n=t[j]}return a}
+function series(m){let h=[A.map(()=>base)];for(const t of m.trees)h.push(h.at(-1).map((v,r)=>Math.fround(v+Math.fround(t[route(t,r).at(-1)][1]))));return h}
+ref=series(D.models.Precap);
+$('model').innerHTML=keys.map((n,j)=>'<option value="'+j+'">'+n+'</option>').join('');
+function change(n){$('model').value=n;model=D.models[keys[n]];history=series(model);k=Math.min(k,model.trees.length-1);trial=-1;focus=0;$('range').max=model.trees.length;render()}
+function mae(h,ids){return mean(ids.map(r=>Math.abs(D.y[r]-h[r])))}
+const panel=(a,b)=>'<div class="math">'+a+'<b>'+b+'</b></div>',heading=s=>'<h2>'+s+'</h2>',more=(s,t)=>'<details '+(detail?'open':'')+'><summary>'+s+'</summary><p>'+t+'</p></details>',legend=(c,t)=>'<span><i style="background:'+c+'"></i>'+t+'</span>';
+function table(ids,group){
+return '<div class="scroll"><table><thead><tr><th>Journée</th><th>°C</th><th>Évén.</th><th>CA HT</th><th>Résidu¹</th></tr></thead><tbody>'+ids.map(r=>'<tr data-r="'+r+'" class="'+(r===i?'sel':group.includes(r)?'group':'')+'"><td><button>'+day(r)+'</button></td><td>'+D.x[r][0]+'</td><td>'+val(r,1)+'</td><td>'+fmt(D.y[r],0)+'</td><td>'+fmt(D.y[r]-history[k][r],1)+'</td></tr>').join('')+'</tbody></table></div><small>¹ CA réel − estimation avant cet arbre, en euros. Dès le 29/06, les jours servent au test.</small>'}
+function chart(lines,pos,click){
+const w=Math.max(270,$('right').clientWidth-36),h=222,l=54,b=187,end=w-15,n=lines[0][0].length,all=lines.flatMap(a=>a[0]),lo=Math.min(...all),hi=Math.max(...all),x=j=>l+(end-l)*j/(n-1),y=v=>b-(b-16)*(v-lo)/(hi-lo||1);
+let s='<svg class="chart" role="img" aria-label="Évolution en euros" viewBox="0 0 '+w+' '+h+'">';
+for(let j=0;j<4;j++){let v=lo+(hi-lo)*j/3;s+='<path stroke="#e0e8ec" d="M'+l+' '+y(v)+' H'+end+'"/><text font-size="11" text-anchor="end" fill="#51677a" x="48" y="'+(y(v)+4)+'">'+fmt(v,0)+'</text>'}
+s+='<path stroke="#c28a36" stroke-dasharray="4 3" d="M'+x(pos)+' 9 V191"/>';
+for(const [a,c] of lines)s+='<polyline class="'+(timer?'':'line')+'" pathLength="1" fill="none" stroke="'+c+'" stroke-width="2.4" points="'+a.map((v,j)=>x(j)+','+y(v)).join(' ')+'"/><circle fill="'+c+'" cx="'+x(pos)+'" cy="'+y(a[pos])+'" r="4"/>';
+for(let j of new Set([0,Math.floor((n-1)/2),n-1]))s+='<text x="'+x(j)+'" y="209" font-size="11" fill="#51677a" text-anchor="middle">'+(click.startsWith('day')?D.dates[j+28]:j)+'</text>';
+return '<div data-chart="'+click+'" data-n="'+n+'">'+s+'</svg></div><div class="legend">'+lines.map(a=>legend(a[1],a[2])).join('')+'</div>'}
+function diagram(){
+let z=0,m=0,coords=[],lines='',nodes='',motion='';
+function place(j,d){let n=tree[j];m=Math.max(m,d);let a=n.length===2?z++:(place(n[3],d+1)+place(n[4],d+1))/2;coords[j]=[a,d];return a}
+place(0,0);let w=Math.max(z*118,$('right').clientWidth-38),h=m*106+80;
+coords=coords.map(([a,d])=>[(a+.5)*w/z,d*106+39]);
+tree.forEach((n,j)=>{let [x,y]=coords[j],active=path.includes(j),leaf=n.length===2;
+if(!leaf)for(let q of [3,4]){let c=n[q],[u,v]=coords[c],lit=path.includes(c),d='M'+x+' '+y+' C'+x+' '+(y+59)+' '+u+' '+(v-59)+' '+u+' '+v;
+if(lit)motion+=d;
+lines+='<path class="link '+(lit?'hot':'')+'" d="'+d+'"/><text x="'+(x+u)/2+'" y="'+(y+v)/2+'" text-anchor="middle" fill="#234357" stroke="white" stroke-width="5" paint-order="stroke" font-size="11">'+(q===3?'Oui':'Non')+'</text>'}
+nodes+='<button data-j="'+j+'" class="node '+(active?'path ':'')+(j===focus?'focus':'')+'" style="left:'+x+'px;top:'+y+'px">'+(leaf?signed(n[1]):n[1]===0?'T° &lt; '+n[2]+' ?':n[1]===1?'Sans évén. ?':'En semaine ?')+'<small>'+n[0]+' j · '+(leaf?'feuille':'test')+'</small></button>'});
+return '<div class="plot"><div class="tree" style="width:'+w+'px;height:'+h+'px"><svg width="'+w+'" height="'+h+'">'+lines+(motion?'<circle class="ball" r="6" fill="#e69a36"><animateMotion dur="1.25s" fill="freeze" path="'+motion+'"/></circle>':'')+'</svg>'+nodes+'</div></div>'}
+function comparison(){
+let p=model.p,n=+$('model').value,ix=n-2,rr=history.at(-1),v=mae(rr,test),u=mae(ref.at(-1),test);
+let s=heading('Un réglage à la fois')+'<p>Chaque bouton repart de Precap et change un seul réglage. Les modèles ont été réentraînés sur les mêmes jours.</p><div class="chips">'+params.map(([key,name],j)=>'<button data-p="'+(j+2)+'" class="'+(ix===j?'on':'')+'">'+name+' · '+D.models.Precap.p[key]+' → '+D.models[keys[j+2]].p[key]+'</button>').join('')+'</div>';
+if(params[ix]){let a=params[ix];s+=panel(a[0],a[1])+'<p>'+a[2]+'</p><p>'+a[3]+'</p>'}
+else s+='<p>Choisis un réglage pour isoler son effet.</p>';
+s+='<details><summary>Valeurs du modèle affiché</summary>'+params.map(([key,name])=>'<p>'+name+' · '+p[key]+'</p>').join('')+'</details>';
+let r=heading('Erreur absolue moyenne sur les 7 jours de test')+panel('Écart par rapport à Precap',signed(v-u))+'<p>Une différence négative indique une erreur plus faible sur cette semaine seulement.</p>'+chart([[ref.at(-1).slice(28),'#8c79bc','Precap'],[rr.slice(28),'#008377','Essai'],[D.y.slice(28),'#cc772c','Réel'] ],Math.max(0,i-28),'day7')+'<p class="gap">Arbre '+(k+1)+' · '+tree[0][0]+' jours utilisés · '+tree.filter(a=>a.length===2).length+' feuilles · correction de '+signed(tree[path.at(-1)][1])+' pour '+day(i)+'.</p><button class="gap" data-c="1">Examiner cet arbre →</button>';
+return [s,r]}
+const chapters=['Vue globale','Décisions','Gain','Feuille','Boosting','Test','Réglages'];
+function render(){
+tree=model.trees[k];path=route(tree,i);
+if(chapter===3)focus=path.at(-1);
+if(chapter===2&&tree[focus].length===2)focus=path.at(-2)??0;
+let p=model.p,n=tree[focus],ids=train.filter(r=>route(tree,r).includes(focus)),full=p.subsample===1,prev=history[k][i],after=history[k+1][i],leaf=tree[path.at(-1)],res=r=>D.y[r]-history[k][r],G=g=>-sum(g.map(res)),score=g=>G(g)**2/(g.length+p.reg_lambda),left='',right='';
+$('range').value=k+1;$('num').textContent=(k+1)+' / '+model.trees.length;
+$('chapters').innerHTML=chapters.map((a,j)=>'<button data-c="'+j+'" class="'+(j===chapter?'on':'')+'">'+(j+1)+' · '+a+'</button>').join('');
+$('summary').innerHTML=[['Journée · '+(i<28?'apprentissage':'test'),day(i)],['CA HT observé',eur(D.y[i])],['Après '+(k+1)+' arbre'+(k?'s':''),eur(after)],['Prévision finale',eur(history.at(-1)[i])]].map(([a,b])=>'<div><span>'+a+'</span><strong>'+b+'</strong></div>').join('');
+let info='<div class="row"><span class="pill">'+day(i)+'</span>'+val(i,0)+' · '+(D.x[i][1]?'Événement':'Sans événement')+' · '+(D.x[i][2]?'Week-end':'Semaine')+'</div>';
+let explain='<small>Vert · trajet du jour. Cadre doré · étape examinée. Les effectifs indiquent les jours utilisés pour apprendre.</small>';
+let groupNote=full?'Les lignes vertes participent au calcul du nœud.':'Les lignes vertes suivent cette branche. Seules '+n[0]+' ont été tirées pour son calcul. Leurs identités ne sont pas publiées.';
+if(chapter===0){
+left=heading('1 · Partir de 28 jours connus')+'<p>Le modèle commence par une estimation commune. Chaque arbre apprend ensuite à corriger ce qui reste à expliquer.</p>'+panel('Somme des CA HT ÷ 28',fmt(sum(D.y.slice(0,28)),0)+' € ÷ 28 = '+eur(base))+'<p>Choisis un jour. Le 29 juin marque le début de la semaine réservée au test.</p>'+table(A,[]);
+right=heading('Le trajet d’une journée')+info+diagram()+explain+'<div class="flow">'+[['Avant',eur(prev)],['Correction',signed(leaf[1])],['Après',eur(after)]].map(([a,b],j)=>'<div style="animation-delay:'+j*.18+'s">'+a+'<b>'+b+'</b></div>').join(' → ')+'</div><p>Une feuille contient une correction en euros. Pour retrouver le CA prévu, on ajoute les corrections à la moyenne initiale.</p>'}
+if(chapter===1){
+left=heading('2 · Suivre les décisions')+info+'<div class="chips">'+path.map((j,d)=>'<button data-j="'+j+'" class="'+(j===focus?'on':'')+'">'+(tree[j].length===2?'Feuille':'Test '+(d+1))+'</button>').join('')+'</div>';
+if(n.length===2)left+=panel('Fin du trajet · correction',signed(n[1]));
+else{let f=n[1],yes=D.x[i][f]<n[2];left+=panel(F[f]+' · '+val(i,f),D.x[i][f]+' &lt; '+n[2]+' → '+(yes?'Oui, à gauche':'Non, à droite'))+'<p>'+(f?'Le modèle code « non » par 0 et « oui » par 1.':'Une température égale au seuil passe à droite.')+'</p>'}
+left+='<p class="gap">'+groupNote+'</p>'+table(A,ids);
+right=heading('Cliquer sur un nœud pour isoler ses jours')+diagram()+explain+more('Pourquoi ce trajet ?','Les tests portent sur les variables disponibles. Le CA du jour de test ne sert jamais à choisir une branche. En sélectionnant une autre branche, tu suis un jour qui y passe.')}
+if(chapter===2){
+left=heading('3 · Mesurer une séparation')+'<p>Le gain mesure combien une séparation améliore l’objectif d’apprentissage. Plus il est élevé, plus la séparation est intéressante à cette étape.</p>';
+right=heading('Séparation retenue par XGBoost')+diagram()+explain;
+if(n.length===2)left+=panel('Aucun test retenu','Feuille unique')+'<p>Essaye un autre arbre ou diminue la contrainte de poids minimal.</p>';
+else{
+let L=tree[n[3]],R=tree[n[4]];
+left+=panel('Gain enregistré · '+F[n[1]]+' &lt; '+n[2],fmt(n[5]))+'<p>'+n[0]+' jours → '+L[0]+' à gauche et '+R[0]+' à droite.</p>';
+if(full){
+let tries=[];
+F.forEach((f,j)=>[...new Set(ids.map(r=>D.x[r][j]))].sort((a,b)=>a-b).slice(1).forEach(t=>{
+let a=ids.filter(r=>D.x[r][j]<t),b=ids.filter(r=>D.x[r][j]>=t);
+tries.push({j,t,a,b,g:score(a)+score(b)-score(ids),ok:Math.min(a.length,b.length)>=p.min_child_weight})}));
+tries.sort((a,b)=>b.g-a.g);let actual=tries.findIndex(q=>q.j===n[1]&&q.t===n[2]),q=tries[trial]||tries[actual];
+left+='<p class="gap">Explore les seuils possibles. Le symbole ✓ désigne le choix du modèle. La simulation laisse l’arbre intact.</p><div class="scroll"><table><thead><tr><th>Test</th><th>G / D</th><th>Gain</th></tr></thead><tbody>'+tries.map((a,j)=>'<tr data-try="'+j+'" class="'+(a===q?'sel':'')+'"><td><button>'+(j===actual?'✓ ':'')+short[a.j]+' &lt; '+a.t+'</button></td><td>'+a.a.length+' / '+a.b.length+'</td><td>'+(a.ok?fmt(a.g,1):'Trop petit')+'</td></tr>').join('')+'</tbody></table></div>';
+right+=panel('Essai · '+F[q.j]+' &lt; '+q.t+' · '+(q.ok?'effectifs suffisants':'effectif insuffisant'),fmt(score(q.a),1)+' + '+fmt(score(q.b),1)+' − '+fmt(score(ids),1)+' = '+fmt(q.g,1))+
+[q.a,q.b].map((a,j)=>'<div class="bars"><span>'+(j?'Droite':'Gauche')+' · '+a.length+'</span><div class="bar" style="width:'+a.length/ids.length*65+'%"></div></div><small>G = '+fmt(G(a))+' · H = '+a.length+' · score = '+fmt(score(a))+'</small>').join('')+
+'<p class="gap">Les seuils sont recalculés sur les valeurs observées. La méthode hist peut tester d’autres bornes et limiter les variables disponibles.</p>';
+}else left+='<p class="gap">Le tirage des lignes empêche de refaire les sommes exactes avec toutes les données.</p><button class="gap" data-p="0">Refaire le calcul avec toutes les lignes</button>';
+left+=more('Détail mathématique','Pour une perte quadratique divisée par deux, g = prévision − réel et h = 1. On additionne ces valeurs dans le groupe pour obtenir G et H. Son score vaut G² / (H + λ). Gain affiché par XGBoost = score gauche + score droit − score parent, sans le facteur ½ de la réduction théorique de perte. Ce gain ne se lit pas en euros. Ici λ = '+p.reg_lambda+' et le poids minimal vaut '+p.min_child_weight+'. De légers écarts viennent des arrondis.')}}
+if(chapter===3){
+let w=full?-G(ids)/(n[0]+p.reg_lambda):n[1]/p.learning_rate;
+left=heading('4 · Calculer la correction')+'<p>Chaque journée présente un résidu. Une valeur positive indique que le modèle prévoit trop peu.</p>'+panel('Résidu du '+day(i),eur(D.y[i])+' − '+eur(prev)+' = '+eur(res(i)))+'<p>'+groupNote+'</p>'+table(ids,ids);
+right=heading('De la somme des résidus à la feuille')+info+diagram()+(full?panel('1 · Somme des résidus ÷ (poids + λ)',fmt(-G(ids))+' ÷ ('+n[0]+' + '+p.reg_lambda+') = '+eur(w)):'<p>Le poids brut est reconstitué en divisant la correction enregistrée par le pas η. Les lignes tirées sont inconnues.</p>')+panel('2 · Pas η × poids brut',p.learning_rate+' × '+fmt(w,4)+' = '+signed(n[1]))+'<p>3 · Nouvelle estimation du '+day(i)+'　<strong>'+eur(prev)+' '+signed(n[1])+' = '+eur(after)+'</strong></p>'+more('Pourquoi ajouter λ ?','Le poids optimal vaut −G / (H + λ). Avec peu de jours, λ réduit davantage le poids. Le pas η est déjà inclus dans la feuille enregistrée par XGBoost. Les opérations utilisent les valeurs non arrondies.')}
+if(chapter===3&&full){
+let w=-G(ids)/(n[0]+p.reg_lambda);
+let sub=ids.map((r,j)=>'<button data-r="'+r+'" class="'+(res(r)<0?'neg':'')+'" style="animation-delay:'+Math.min(.075*j,.9)+'s">'+day(r)+' · '+signed(res(r))+'</button>').join('');
+let steps=['Résidus','Poids','Correction','Prévision'];
+right=heading('De la somme des résidus à la feuille')+info+diagram()+'<div class="chips">'+steps.map((v,j)=>'<button data-step="'+j+'" class="'+(step===j?'on':'')+'">'+(j+1)+' · '+v+'</button>').join('')+'</div>'+
+[ '<div class="tokens">'+sub+'</div>'+panel('Somme des '+ids.length+' résidus d’apprentissage',eur(-G(ids)))+'<p>Les jours de test sont exclus. Un résidu positif pousse la prévision vers le haut, un résidu négatif vers le bas.</p>',
+panel('Poids brut = −G ÷ (H + λ)',fmt(-G(ids))+' ÷ ('+n[0]+' + '+p.reg_lambda+') = '+eur(w))+'<p>Sans régularisation, la moyenne des résidus serait de '+eur(-G(ids)/n[0])+'. Avec λ, les petits groupes ont moins d’influence.</p>',
+panel('Pas η × poids brut',p.learning_rate+' × '+fmt(w,4)+' = '+signed(n[1]))+'<p>La feuille contient déjà cette correction. On ne multiplie le poids par le pas qu’une fois.</p>',
+panel('Estimation avant + correction',eur(prev)+' '+signed(n[1])+' = '+eur(after))+'<p>Pour '+day(i)+', le résidu passe de '+eur(res(i))+' à '+eur(D.y[i]-after)+'. Le prochain arbre tentera de réduire les résidus de l’ensemble d’apprentissage.</p>'][step]+
+'<button class="gap" data-step="'+((step+1)%4)+'">'+(step===3?'Revoir les résidus':'Suite · '+steps[step+1]+' →')+'</button>'+more('Du gradient au poids','g = prévision − réel. G est la somme des gradients, donc l’opposé de la somme des résidus. Chaque ligne pèse une unité, H est donc le nombre de jours. Le poids brut vaut −G / (H + λ). Les opérations utilisent les valeurs non arrondies.');
+}
+if(chapter===4){
+left=heading('5 · Additionner les arbres')+info+panel('Départ commun',eur(base))+'<div class="scroll"><table><thead><tr><th>Arbre</th><th>Correction</th><th>Prévision</th><th>Reste</th></tr></thead><tbody>'+model.trees.map((t,j)=>'<tr data-k="'+j+'" class="'+(j===k?'sel':'')+'"><td><button>'+(j+1)+'</button></td><td>'+signed(t[route(t,i).at(-1)][1])+'</td><td>'+fmt(history[j+1][i])+'</td><td>'+fmt(D.y[i]-history[j+1][i])+'</td></tr>').join('')+'</tbody></table></div>';
+right=heading('Prévision en euros selon le nombre d’arbres')+chart([[history.map(a=>a[i]),'#008377','Prévision'],[history.map(()=>D.y[i]),'#cc772c','CA observé']],k+1,'tree')+panel('Arbre '+(k+1)+' · avant + correction',eur(prev)+' '+signed(leaf[1])+' = '+eur(after))+'<p>Le prochain arbre apprend sur les erreurs qui restent dans les données d’apprentissage. Une journée isolée peut se dégrader même si l’ensemble progresse.</p>'+more('Écriture mathématique','F₀ = moyenne des CA. Fₜ(x) = Fₜ₋₁(x) + η × wₜ(x). La colonne « Reste » vaut y − Fₜ(x). Les contributions décrivent les calculs du modèle, sans établir de causalité.')}
+if(chapter===5){
+let a=history.map(h=>mae(h,train)),b=history.map(h=>mae(h,test));
+left=heading('6 · Vérifier sur la semaine suivante')+'<p>Les sept derniers CA sont cachés pendant l’entraînement. On les retrouve ici pour mesurer les écarts.</p><div class="scroll"><table><thead><tr><th>Test</th><th>Réel</th><th>Prévu</th><th>|Écart|</th></tr></thead><tbody>'+test.map(r=>'<tr data-r="'+r+'" class="'+(i===r?'sel':'')+'"><td><button>'+day(r)+'</button></td><td>'+D.y[r]+'</td><td>'+fmt(history[k+1][r])+'</td><td>'+fmt(Math.abs(D.y[r]-history[k+1][r]))+'</td></tr>').join('')+'</tbody></table></div>'+panel('Erreur absolue moyenne · MAE',eur(7*b[k+1])+' ÷ 7 = '+eur(b[k+1]));
+right=heading('Erreur en euros selon le nombre d’arbres')+chart([[a,'#008377','Apprentissage'],[b,'#cc772c','Test']],k+1,'tree')+panel('Apprentissage / test',eur(a[k+1])+' / '+eur(b[k+1]))+'<p>Si l’erreur d’apprentissage baisse et que celle de test remonte durablement, il peut y avoir surapprentissage. Une seule semaine ne suffit pas pour conclure.</p>'+more('Comment choisir un réglage ?','Comparer plusieurs fenêtres de validation chronologiques puis réserver une période finale intacte. Dès que cette semaine sert à sélectionner les paramètres, elle devient une période de validation.')}
+if(chapter===6)[left,right]=comparison();
+$('left').innerHTML=left;$('right').innerHTML=right;
+let sel=document.querySelector('tr.sel'),box=document.querySelector('.scroll');if(sel&&box)box.scrollTop=sel.getBoundingClientRect().top-box.getBoundingClientRect().top-box.clientHeight/2;
+let plot=document.querySelector('.plot'),target=document.querySelector('.focus');if(plot&&target){plot.scrollLeft=target.offsetLeft-plot.clientWidth/2;plot.scrollTop=target.offsetTop-plot.clientHeight/2}
+$('prev').disabled=chapter===0;$('next').disabled=chapter===6;
+}
+function stop(){clearInterval(timer);timer=null;mode='';$('play').textContent='▶ Visite guidée';$('run').textContent='▶ Arbres'}
+function go(c){chapter=c;step=0;trial=-1;focus=0;if(c>=5&&i<28)i=33;render()}
+function jump(t){k=Math.max(0,Math.min(model.trees.length-1,t));trial=-1;focus=0;render()}
+$('model').onchange=e=>{stop();change(+e.target.value)};
+$('range').oninput=e=>{stop();jump(+e.target.value-1)};
+$('prev').onclick=()=>{stop();go(chapter-1)};$('next').onclick=()=>{stop();go(chapter+1)};
+function play(which){let was=mode;stop();if(was===which)return;mode=which;let guide=which==='play';
+if(guide&&chapter===6)go(0);if(!guide&&k===model.trees.length-1)jump(0);
+$(which).textContent='Ⅱ Pause';
+timer=setInterval(()=>{if(guide){if(chapter===3&&model.p.subsample===1&&step<3){step++;render()}else if(chapter===1&&focus!==path.at(-1)){focus=path[path.indexOf(focus)+1];render()}else go(chapter+1);if(chapter===6)stop()}else{jump(k+1);if(k===model.trees.length-1)stop()}},+$('speed').value/(guide?1:12))}
+$('play').onclick=()=>play('play');$('run').onclick=()=>play('run');$('speed').onchange=()=>{if(mode){let m=mode;stop();play(m)}};
+document.addEventListener('click',e=>{
+let a=e.target.closest('[data-step],[data-r],[data-j],[data-c],[data-p],[data-try],[data-k],[data-chart]');if(!a)return;stop();let d=a.dataset;
+if('step'in d){step=+d.step;return render()}if('c'in d)return go(+d.c);if('p'in d){if(+d.p!==0)k=0;return change(+d.p)}
+if('k'in d)return jump(+d.k);
+if('try'in d)trial=+d.try;
+if('r'in d){i=+d.r;focus=0;trial=-1;step=0}
+if('j'in d){focus=+d.j;trial=-1;if(!path.includes(focus))i=train.find(r=>route(tree,r).includes(focus));if(chapter===0||chapter===3||chapter===2&&tree[focus].length===2)chapter=1}
+if('chart'in d){let rect=a.getBoundingClientRect(),j=Math.max(0,Math.min(d.n-1,Math.round((e.clientX-rect.left-54)/(rect.width-69)*(d.n-1))));if(d.chart==='tree')return jump(j-1);i=j+28}
+render()});
+document.addEventListener('toggle',e=>{if(e.target.tagName==='DETAILS'&&e.target.isConnected)detail=e.target.open},true);
+let last=innerWidth;window.addEventListener('resize',()=>{if(innerWidth!==last){last=innerWidth;render()}});
+change(keys.includes('Mon essai')?keys.length-1:0);
+</script></html>
